@@ -1,11 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>CODE BREAKER</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
 <div class="main-container">
@@ -16,79 +24,222 @@
     </header>
 
     <div class="score-row">
-        <div>ATTEMPTS: <span id="attempts">0/10</span></div>
-        <div>BEST SCORE: <span id="bestScore">0</span></div>
+
+        <div>
+            ATTEMPTS:
+            <span id="attempts">0/10</span>
+        </div>
+
+        <div>
+            BEST SCORE:
+            <span id="bestScore">0</span>
+        </div>
+
     </div>
 
     <main class="game-layout">
 
         <!-- LEFT PANEL -->
+
         <section class="panel instructions">
+
             <h2>HOW TO PLAY</h2>
 
             <p>1. Guess the secret 4-digit code.</p>
+
             <p>2. All digits must be different.</p>
+
             <p>3. You have 10 attempts.</p>
 
             <div class="legend">
-                <p>🟢 Correct Position</p>
-                <p>🟡 Wrong Position</p>
-                <p>⚫ Not in Code</p>
+
+                <p>🟢 Correct digit and position</p>
+
+                <p>🟡 Correct digit, wrong position</p>
+
+                <p>⚫ Digit not in the code</p>
+
             </div>
 
             <p>4. Crack the code to win!</p>
+
         </section>
 
         <!-- CENTER PANEL -->
+
         <section class="center-panel">
 
             <div class="code-display" id="codeDisplay">
-                <span>-</span><span>-</span><span>-</span><span>-</span>
+                <span>-</span>
+                <span>-</span>
+                <span>-</span>
+                <span>-</span>
             </div>
 
             <h3>ENTER YOUR SECRET CODE GUESS!</h3>
 
             <div class="keypad">
+
                 <button onclick="addDigit('0')">0</button>
                 <button onclick="addDigit('1')">1</button>
                 <button onclick="addDigit('2')">2</button>
+
                 <button onclick="addDigit('3')">3</button>
                 <button onclick="addDigit('4')">4</button>
                 <button onclick="addDigit('5')">5</button>
+
                 <button onclick="addDigit('6')">6</button>
                 <button onclick="addDigit('7')">7</button>
                 <button onclick="addDigit('8')">8</button>
-                <button onclick="addDigit('9')">9</button>
+
+                <button class="zero-button"
+                        onclick="addDigit('9')">9</button>
+
             </div>
 
             <div class="action-buttons">
-                <button class="delete-btn" onclick="deleteDigit()">⌫ DELETE</button>
-                <button class="check-btn" id="checkButton" onclick="checkCode()">✓ CHECK CODE</button>
+
+                <button class="delete-btn"
+                        onclick="deleteDigit()">
+                    ⌫ DELETE
+                </button>
+
+                <button class="check-btn"
+                        id="checkButton"
+                        onclick="checkCode()">
+                    ✓ CHECK CODE
+                </button>
+
             </div>
 
         </section>
 
         <!-- RIGHT PANEL -->
+
         <section class="panel history-panel">
+
             <h2>GUESS HISTORY</h2>
+
             <div id="history" class="history-list"></div>
+
         </section>
 
     </main>
 
+    <!-- BOTTOM BUTTONS -->
+
     <footer>
-        <button class="new-game-btn" onclick="newGame()">▣ NEW GAME</button>
-        <button class="exit-btn" onclick="exitGame()">✖ EXIT GAME</button>
+
+        <button class="new-game-btn"
+                onclick="newGame()">
+            ▣ NEW GAME
+        </button>
+
+        <button class="exit-btn"
+                onclick="exitGame()">
+            ✖ EXIT GAME
+        </button>
+
     </footer>
 
 </div>
 
+<!-- RESULT POPUP -->
+
 <div id="resultModal" class="modal">
-    <div class="modal-box">
-        <h2 id="resultTitle">GAME OVER</h2>
-        <p id="resultMessage"></p>
-        <button onclick="newGame()">PLAY AGAIN</button>
+
+    <div class="result-window">
+
+        <button class="close-modal"
+                onclick="closeResult()">×</button>
+
+        <!-- WIN RESULT -->
+
+        <div id="winResult" class="result-content">
+
+            <div class="result-icon">🏆</div>
+
+            <h1>CONGRATULATIONS!</h1>
+
+            <h3>YOU CRACKED THE SECRET CODE!</h3>
+
+            <p class="victory-text">
+                ✦ ✦ ✦ VICTORY ✦ ✦ ✦
+            </p>
+
+            <div class="result-details">
+
+                <h3>
+                    🔐 SECRET CODE:
+                    <span id="winSecret"></span>
+                </h3>
+
+                <h3>
+                    🎯 ATTEMPTS USED:
+                    <span id="winAttempts"></span>/10
+                </h3>
+
+                <h2>
+                    ⭐ YOUR SCORE:
+                    <span id="winScore"></span>
+                </h2>
+
+                <h3 class="best-result">
+                    🏆 BEST SCORE:
+                    <span id="winBest"></span>
+                </h3>
+
+            </div>
+
+            <button class="play-again"
+                    onclick="newGame()">
+                NEW GAME
+            </button>
+
+        </div>
+
+        <!-- LOSS RESULT -->
+
+        <div id="lossResult" class="result-content">
+
+            <div class="result-icon">💔</div>
+
+            <h1>GAME OVER!</h1>
+
+            <h3>BETTER LUCK NEXT TIME!</h3>
+
+            <p class="victory-text">
+                ✦ ✦ ✦ TRY AGAIN ✦ ✦ ✦
+            </p>
+
+            <div class="result-details loss-details">
+
+                <h3>🔐 THE SECRET CODE WAS</h3>
+
+                <div class="secret-number"
+                     id="lossSecret"></div>
+
+                <h3>
+                    🎯 ATTEMPTS USED:
+                    <span id="lossAttempts"></span>/10
+                </h3>
+
+                <h2>
+                    ⭐ YOUR SCORE:
+                    <span id="lossScore">0</span>
+                </h2>
+
+            </div>
+
+            <button class="play-again"
+                    onclick="newGame()">
+                TRY AGAIN
+            </button>
+
+        </div>
+
     </div>
+
 </div>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>

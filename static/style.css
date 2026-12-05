@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -96,7 +97,7 @@ header h3 {
     justify-content: space-around;
     align-items: center;
     padding: 25px 10px;
-    margin: 0 0 25px;
+    margin-bottom: 25px;
     min-height: 85px;
 }
 
@@ -131,6 +132,10 @@ header h3 {
 .keypad button:hover {
     background: #087d9b;
     color: white;
+}
+
+.zero-button {
+    grid-column: 2;
 }
 
 .action-buttons {
@@ -179,6 +184,7 @@ footer button {
     border-radius: 6px;
     font-size: 14px;
     line-height: 1.7;
+    white-space: pre-line;
     overflow-wrap: anywhere;
 }
 
@@ -203,45 +209,164 @@ button:disabled {
     cursor: not-allowed;
 }
 
+/* RESULT POPUP */
+
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.82);
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 15px;
 }
 
-.modal-box {
-    background: #111e35;
-    border: 2px solid #08d9e8;
-    border-radius: 12px;
-    padding: 35px;
-    text-align: center;
-    max-width: 400px;
+.result-window {
+    position: relative;
     width: 100%;
+    max-width: 565px;
+    max-height: 95vh;
+    overflow-y: auto;
+    background: #050d1b;
+    border: 1px solid #26364d;
+    border-radius: 10px;
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    animation: popupShow 0.35s ease;
 }
 
-.modal-box h2 {
-    color: #08d9e8;
-    margin-bottom: 20px;
+@keyframes popupShow {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
-.modal-box p {
-    margin-bottom: 25px;
-    line-height: 1.6;
-}
-
-.modal-box button {
-    background: #00d6a0;
+.close-modal {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background: transparent;
+    color: #aaa;
+    font-size: 27px;
     border: none;
-    padding: 13px 25px;
-    font-weight: bold;
     cursor: pointer;
 }
 
+.result-content {
+    text-align: center;
+}
+
+.result-icon {
+    font-size: 58px;
+    margin-bottom: 15px;
+}
+
+.result-content h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.result-content h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+#winResult h1 {
+    color: #00d6a0;
+}
+
+#winResult h3 {
+    color: #08d9e8;
+}
+
+#lossResult h1 {
+    color: #ff3864;
+}
+
+#lossResult h3 {
+    color: #08d9e8;
+}
+
+.victory-text {
+    color: #ffd447;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.result-details {
+    border: 2px solid #08d9e8;
+    background: #111e35;
+    padding: 23px 12px;
+    margin-top: 20px;
+}
+
+.result-details h3 {
+    margin-bottom: 17px;
+}
+
+.result-details h2 {
+    color: #ffd447;
+    font-size: 25px;
+    margin: 17px 0;
+}
+
+.best-result {
+    color: #00d6a0 !important;
+    margin-bottom: 0 !important;
+}
+
+.loss-details {
+    border-color: #ff3864;
+}
+
+.loss-details h3 {
+    color: white;
+}
+
+.secret-number {
+    color: #08d9e8;
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: 12px;
+    margin: 20px 0;
+}
+
+.play-again {
+    background: #00d6a0;
+    color: #031b25;
+    border: none;
+    padding: 14px 35px;
+    margin-top: 22px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.play-again:hover {
+    background: #08d9e8;
+}
+
+#lossResult .play-again {
+    background: #ff3864;
+    color: white;
+}
+
+#lossResult .play-again:hover {
+    background: #e52250;
+}
+
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 850px) {
+
     .game-layout {
         grid-template-columns: 1fr;
     }
@@ -271,7 +396,31 @@ button:disabled {
     }
 }
 
+@media (max-width: 550px) {
+
+    .result-window {
+        padding: 30px 15px;
+    }
+
+    .result-content h1 {
+        font-size: 27px;
+    }
+
+    .result-content h3 {
+        font-size: 15px;
+    }
+
+    .result-details {
+        padding: 18px 8px;
+    }
+
+    .secret-number {
+        font-size: 30px;
+    }
+}
+
 @media (max-width: 400px) {
+
     .keypad {
         grid-template-columns: repeat(3, 75px);
     }
